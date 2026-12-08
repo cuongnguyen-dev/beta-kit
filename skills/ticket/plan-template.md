@@ -1,5 +1,5 @@
 # [PROJ-123] Ticket title
-Jira: <link> · Design: <link>
+Jira: <link> · Design: <link> · Design snapshot: `plans/figma/<KEY>/README.md`
 
 ## Deliverable (confirmed by the Dev)
 - What is delivered:
