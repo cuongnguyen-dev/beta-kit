@@ -27,7 +27,7 @@ Restart Claude Code. Typing `/` should list `beta-kit:ticket`, `implement`, `sel
 ## Connect Jira and Figma (once per machine)
 
 - Jira (optional): `claude mcp add --scope user --transport http atlassian https://mcp.atlassian.com/v2/mcp`, then run `/mcp` to sign in.
-- Figma (required for any ticket that changes UI): `claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp` (or, with the Figma desktop app's MCP server enabled, `claude mcp add --scope user --transport http figma-desktop http://127.0.0.1:3845/mcp`), then run `/mcp` to sign in. Give Claude the Figma link of the frame with the ticket. Claude takes designs and assets only from Figma: when the server is not connected or an asset is missing it stops and asks you, and it never guesses or draws one.
+- Figma (required for any ticket that changes UI): `claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp` (or, with the Figma desktop app's MCP server enabled, `claude mcp add --scope user --transport http figma-desktop http://127.0.0.1:3845/mcp`), then run `/mcp` to sign in. Give Claude the Figma link of the frame with the ticket. Claude takes designs and assets only from Figma. It reads the design once at `/beta-kit:ticket` and saves it to `plans/figma/<KEY>/`, so later sessions work from that copy and need Figma only for a missing asset or a changed frame; when the server is not connected then, it stops and asks you, and it never guesses or draws one.
 
 ## Set up an app repo (once per repo)
 
