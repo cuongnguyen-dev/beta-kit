@@ -1,5 +1,5 @@
 # [PROJ-123] Ticket title
-Jira: <link> · Design: <link>
+Jira: <link> · Design: <link> · Design saved in: `plans/figma/<KEY>/` (git-ignored)
 
 ## Deliverable (confirmed by the Dev)
 - What is delivered:

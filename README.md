@@ -34,7 +34,7 @@ Restart Claude Code. Typing `/` should list `beta-kit:ticket`, `implement`, `sel
 1. Copy [templates/settings.json](templates/settings.json) to `.claude/settings.json` in the app repo and commit it. If the repo already has that file, merge the `deny`, `ask` and `allow` lists and the two plugin keys into it instead of overwriting. The file holds the permission rules, which a plugin cannot ship, and registers the kit so Claude Code offers the plugin to teammates who open the repo.
 2. `CLAUDE.md`: if the repo has none, run `/init` and then add the "Workflow" section from [templates/CLAUDE.md](templates/CLAUDE.md). Fill in the real build, debug-install, lint and test commands.
 3. Add the project's own secret files to the `deny` list. If the repo's Gradle commands differ from the `allow` list (for example `./gradlew :app:assembleDebug`), change the list to match.
-4. Add `plans/screenshots/` and `plans/*-self-check.md` to `.gitignore`: plans are committed with the code; test screenshots (attached to the PR) and self-check reports are not.
+4. Add `plans/screenshots/`, `plans/figma/` and `plans/*-self-check.md` to `.gitignore`: plans are committed with the code; test screenshots (attached to the PR), the saved Figma design and self-check reports are not.
 
 ## Use
 

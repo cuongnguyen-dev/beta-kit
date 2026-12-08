@@ -46,7 +46,8 @@
       "Bash(./gradlew install*)",
       "Bash(./gradlew test*)",
       "Bash(./gradlew lint*)",
-      "Edit(/plans/screenshots/**)"
+      "Edit(/plans/screenshots/**)",
+      "Edit(/plans/figma/**)"
     ]
   }
 }
