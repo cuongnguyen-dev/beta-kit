@@ -30,6 +30,8 @@ Plan: the path in the arguments (if none, find the plan in `plans/` whose name s
    - Documentation ticket review: statements that are wrong or broader than the code supports; contradictions between files; behaviour claims without a label (device / code / not verified). Re-check `file:line` references and re-run searches for the statements the reader will rely on; not every line.
    - Do not change the working tree, including temporary test code, while a subagent is reviewing.
    - Do not dismiss a subagent finding; report it as is. If you re-checked and the subagent is wrong, put your evidence next to it and let the Dev decide.
+   - The agents report in English. Write their findings into the report in the Dev's language, keeping `file:line`, code names and quoted text as they are.
+   - If an agent cannot run (not installed, an error, or no report back), do not count the review as done. Write `not run: <agent>, <reason>` on the review line of the report, tell the Dev, and offer to run it again or to do that review in this session with the agent's own instructions. With `full`, say which agent did run.
 3. **Device:** `adb devices`. If a device is connected, install the debug build and run every scenario in the plan's checks plus every "not verified" item that can be run; save screenshots to `plans/screenshots/`. Follow the device rules in the [implement skill](../implement/SKILL.md).
 4. **Secrets:** search the diff for keys, tokens, passwords and user data.
 
@@ -41,7 +43,7 @@ Order by impact, not as a flat list:
 Ticket type, run number: <...>
 Checked at: commit <git rev-parse HEAD> · uncommitted: <files from git status --porcelain, or "none">
 Lint / build / unit tests: <result> or "n/a: <reason>"
-Review by subagent: full / quick / off — set by argument / BETA_KIT_REVIEW / default
+Review by subagent: full / quick / off — set by argument / BETA_KIT_REVIEW / default · not run: <agent, reason>, if any
 
 Acceptance criteria:
   AC1 <verbatim> → met / not met / needs someone else — <evidence or what is missing>
