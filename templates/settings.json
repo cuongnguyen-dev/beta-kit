@@ -32,6 +32,7 @@
       "Bash(adb *settings put *)"
     ],
     "allow": [
+      "Bash(printenv BETA_KIT_REVIEW)",
       "Bash(adb devices *)",
       "Bash(adb shell input *)",
       "Bash(adb shell uiautomator dump *)",

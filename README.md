@@ -51,6 +51,32 @@ Restart Claude Code. Typing `/` should list `beta-kit:ticket`, `implement`, `sel
 - Run `/clear` when `/context` is past half, or when Claude starts forgetting conventions.
 - Connect a device over adb and sign in to the app once yourself, so Claude can verify on it.
 
+## Agents in the kit
+
+The skills call three read-only agents; you can also ask Claude to run one directly.
+
+| Agent | Called by | What it does |
+| --- | --- | --- |
+| `beta-kit:reuse-finder` | `implement` | Finds existing code, resources and libraries before a task writes anything new. Runs on a small, fast model. |
+| `beta-kit:code-reviewer` | `self-check` | Reviews the diff against the plan, for typical AI-written bugs and for Android problems (Compose, View/XML, lifecycle, manifest, build). |
+| `beta-kit:test-reviewer` | `self-check` | Finds tests weakened to pass, tests that check nothing, and AC without tests. |
+
+## Turn the subagent review down
+
+`/beta-kit:self-check` runs two read-only review agents, `code-reviewer` and `test-reviewer`. They cost tokens and a few minutes. Choose the level:
+
+| Level | What runs |
+| --- | --- |
+| `full` (default) | both agents, in parallel |
+| `quick` | `code-reviewer` only |
+| `off` | no subagent review; lint, build, tests and the device run still happen |
+
+- One run: `/beta-kit:self-check review=quick`.
+- Your default in one repo: add `"env": { "BETA_KIT_REVIEW": "quick" }` to `.claude/settings.local.json` (not committed). For every repo, put it in `~/.claude/settings.json`. Restart Claude Code after changing it.
+- The team default for a repo: the same `env` key in the committed `.claude/settings.json`.
+
+The level is written in the self-check report and the PR description, so the reviewer knows. With `off`, Claude still warns when the diff touches payment, sign-in, user data, migrations or revenue tracking.
+
 ## After each ticket
 
 Before clearing the session, run `/beta-kit:feedback`. Claude lists what went wrong or had to be redone, sorted into three groups: true for every project (change a skill), true for this project only (add to "Lessons" in `CLAUDE.md`), happened once (drop). Review the list before anything is edited.
