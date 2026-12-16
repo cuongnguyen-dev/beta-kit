@@ -9,6 +9,7 @@
 
 ## Evidence
 - Build, lint, unit tests:
+- Review by subagent (full / quick / off):
 - Run on device (screenshots, video):
 - Not checked:
 

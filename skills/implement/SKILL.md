@@ -16,7 +16,7 @@ No task id: pick the first unticked task and say which. No plan path: find the p
 
 1. Read the plan: deliverable, AC, approach, and this task. If it depends on an unfinished task, stop.
 2. Stay inside the task. If the plan is wrong or incomplete, stop and ask the Dev; do not change direction yourself. When the Dev replaces a decision, update every part of the plan that depends on it in the same step and mark the old decision as replaced.
-3. **Code task:** reuse existing code before writing new code; write unit tests with it. Do not add comments to source files about the design source, size conversions, ticket or your process (Figma node ids, scaling formulas, "added for BT-123"); record those in the plan. Comment code only where the project's own style does. Test the code that wires parts together (ViewModel, timers, observers), not only pure helpers: one test per event or state that must happen exactly once.
+3. **Code task:** before writing new helpers, extensions, composables, views or resources, list them in one line each and run the `beta-kit:reuse-finder` agent once on the list; use what it finds. If what it finds changes the plan's approach (an existing library, a shared component to extend), stop and ask the Dev. Write unit tests with the code. Do not add comments to source files about the design source, size conversions, ticket or your process (Figma node ids, scaling formulas, "added for BT-123"); record those in the plan. Comment code only where the project's own style does. Test the code that wires parts together (ViewModel, timers, observers), not only pure helpers: one test per event or state that must happen exactly once.
 4. **Documentation task:**
    - Write at the level of detail the reader in the plan needs to make their decision. Leave out implementation detail they will not use; every extra sentence is one more thing that can be wrong.
    - Use the reader's words: name screens, buttons and features the way the team does or as they appear in the app; add one line of explanation when a label is unclear. If the reader is not a developer, put source labels and class names at the end of the sentence in one fixed pattern, so they can be stripped in one pass for the delivered copy.
@@ -47,6 +47,7 @@ No task id: pick the first unticked task and say which. No plan path: find the p
 ```
 Task: <id> — <name> (code / documentation)
 Changed: <files>
+Reused: <existing piece → used for> · New despite a fit: <piece — reason> or "none"
 Build, unit tests: <command → result, pass / fail counts> or "n/a: <reason>"
 On device: <scenario → result, screenshots> or "no device connected"
 Not verified: <list>

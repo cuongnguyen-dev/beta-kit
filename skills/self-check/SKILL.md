@@ -1,7 +1,7 @@
 ---
 name: self-check
 description: Check the whole ticket before opening a PR - tests, an independent review by subagent, a run on the device, and each acceptance criterion
-argument-hint: [plan-path]
+argument-hint: [plan-path] [review=full|quick|off]
 disable-model-invocation: true
 ---
 
@@ -9,7 +9,11 @@ Step 4 of the workflow. Verify everything you can yourself; ask the Dev only for
 
 Language: reply in the language the Dev writes in, and fill in templates and reports in that language unless the Dev asks otherwise.
 
-Plan: $ARGUMENTS (if empty, find the plan in `plans/` whose name starts with the ticket key in the branch name; if none or several match, list `plans/` and ask the Dev; a small ticket has no plan)
+Arguments: $ARGUMENTS
+
+Review level: `review=` in the arguments; otherwise the output of `printenv BETA_KIT_REVIEW`; otherwise `full`. Any other value: ask the Dev.
+
+Plan: the path in the arguments (if none, find the plan in `plans/` whose name starts with the ticket key in the branch name; if none or several match, list `plans/` and ask the Dev; a small ticket has no plan)
 
 ## 1. Scope
 
@@ -19,9 +23,11 @@ Plan: $ARGUMENTS (if empty, find the plan in `plans/` whose name starts with the
 ## 2. Checks
 
 1. **Code ticket:** run lint, build and the full unit test suite from `CLAUDE.md`, each as its own command, reading results and baselines as "Verify it yourself" in the [implement skill](../implement/SKILL.md) says (read that file first if it is not already in this session).
-2. **Independent review by subagent** (fresh context; give it only the plan path and read access to the repo, none of your notes):
-   - Code ticket: which deliverables and AC are missing from the diff; changes outside the plan; logic errors.
-   - Documentation ticket: statements that are wrong or broader than the code supports; contradictions between files; behaviour claims without a label (device / code / not verified). Re-check `file:line` references and re-run searches for the statements the reader will rely on; not every line.
+2. **Independent review by subagent** (fresh context; give it only the plan path, the base branch and read access to the repo, none of your notes). The review level decides what runs:
+   - `full`: code ticket, run the `beta-kit:code-reviewer` and `beta-kit:test-reviewer` agents in parallel; documentation ticket, the review below.
+   - `quick`: code ticket, `beta-kit:code-reviewer` only; documentation ticket, the review below.
+   - `off`: no subagent review. If the diff touches payment, sign-in, user data, database migrations or revenue tracking, say so once and suggest `review=quick`; run it only if the Dev says yes.
+   - Documentation ticket review: statements that are wrong or broader than the code supports; contradictions between files; behaviour claims without a label (device / code / not verified). Re-check `file:line` references and re-run searches for the statements the reader will rely on; not every line.
    - Do not change the working tree, including temporary test code, while a subagent is reviewing.
    - Do not dismiss a subagent finding; report it as is. If you re-checked and the subagent is wrong, put your evidence next to it and let the Dev decide.
 3. **Device:** `adb devices`. If a device is connected, install the debug build and run every scenario in the plan's checks plus every "not verified" item that can be run; save screenshots to `plans/screenshots/`. Follow the device rules in the [implement skill](../implement/SKILL.md).
@@ -35,6 +41,7 @@ Order by impact, not as a flat list:
 Ticket type, run number: <...>
 Checked at: commit <git rev-parse HEAD> · uncommitted: <files from git status --porcelain, or "none">
 Lint / build / unit tests: <result> or "n/a: <reason>"
+Review by subagent: full / quick / off — set by argument / BETA_KIT_REVIEW / default
 
 Acceptance criteria:
   AC1 <verbatim> → met / not met / needs someone else — <evidence or what is missing>
